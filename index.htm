@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Waypoint Canteen - Onboard Dining</title>
+    <style>
+         :root {
+            --primary: #0f4c81;
+            --primary-dark: #0a3356;
+            --secondary: #1f8a70;
+            --accent: #ff6f61;
+            --dark: #0f172a;
+            --text-muted: #475569;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            /* FOTO BACKGROUND UTAMA HALAMAN */
+            background: linear-gradient(rgba(243, 247, 250, 0.75), rgba(226, 232, 240, 0.85)), url('https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+            color: var(--dark);
+        }
+        /* Premium Hero Cover */
+        
+        .hero-cover {
+            position: relative;
+            background: linear-gradient(rgba(15, 76, 129, 0.9), rgba(10, 51, 86, 0.97)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            border-radius: 0 0 40px 40px;
+            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.3);
+        }
+        
+        .hero-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            display: inline-block;
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        .hero-cover h1 {
+            margin: 0;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-cover p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 0.8px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px 15px;
+        }
+        /* Navigasi Kategori Kapal */
+        
+        .category-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding: 15px 5px 25px 5px;
+            scrollbar-width: none;
+        }
+        
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .cat-btn {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 12px 26px;
+            border-radius: 30px;
+            white-space: nowrap;
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            font-size: 14px;
+        }
+        
+        .cat-btn:hover {
+            background: rgba(255, 255, 255, 0.95);
+            transform: translateY(-2px);
+        }
+        
+        .cat-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            box-shadow: 0 8px 20px rgba(15, 76, 129, 0.4);
+            transform: translateY(-2px);
+        }
+        /* Menu List dengan Transparansi Efek Kaca agar Foto Latar Terlihat */
+        
+        .menu-container {
+            margin-top: 5px;
+        }
+        
+        .menu-item {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 16px;
+            margin-bottom: 18px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-left: 6px solid var(--primary);
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-4px) scale(1.01);
+            box-shadow: 0 15px 35px rgba(15, 76, 129, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .menu-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 16px;
+            object-fit: cover;
+            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+        }
+        
+        .menu-info {
+            flex-grow: 1;
+        }
+        
+        .menu-info h3 {
+            margin: 0 0 6px 0;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .menu-info p {
+            margin: 0;
+            color: var(--secondary);
+            font-weight: 800;
+            font-size: 16px;
+        }
+        
+        .btn-tambah {
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(31, 138, 112, 0.25);
+        }
+        
+        .btn-tambah:hover {
+            background-color: #166453;
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(31, 138, 112, 0.35);
+        }
+        /* Formulir Pesanan */
+        
+        .form-pesanan {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            padding: 28px;
+            border-radius: 32px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+        }
+        
+        .form-pesanan h3 {
+            margin-top: 0;
+            border-bottom: 2px solid rgba(15, 76, 129, 0.1);
+            padding-bottom: 12px;
+            font-size: 19px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        input,
+        select {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 22px;
+            border: 1px solid #cbd5e1;
+            border-radius: 14px;
+            box-sizing: border-box;
+            font-size: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            color: var(--dark);
+            transition: all 0.2s;
+        }
+        
+        input:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(15, 76, 129, 0.15);
+        }
+        
+        .ringkasan-pesanan {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 18px 22px;
+            border-radius: 18px;
+            margin-bottom: 26px;
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .ringkasan-pesanan ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .ringkasan-pesanan li {
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        /* Pilihan Pembayaran */
+        
+        .payment-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 30px;
+        }
+        
+        .payment-card {
+            border: 2px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            background: rgba(255, 255, 255, 0.96);
+        }
+        
+        .payment-card:hover {
+            border-color: #cbd5e1;
+            transform: translateY(-2px);
+        }
+        
+        .payment-card input[type="radio"] {
+            display: none;
+        }
+        
+        .payment-card .pay-icon {
+            font-size: 2rem;
+            margin-bottom: 6px;
+            display: block;
+        }
+        
+        .payment-card span {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: block;
+        }
+        
+        .payment-card:has(input[type="radio"]:checked) {
+            border-color: var(--primary);
+            background-color: #f0f7ff;
+            box-shadow: 0 8px 20px rgba(15, 76, 129, 0.15);
+            transform: scale(1.02);
+        }
+        
+        .payment-card:has(input[type="radio"]:checked) span {
+            color: var(--primary);
+        }
+        
+        .btn-kirim {
+            background-color: var(--accent);
+            color: white;
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(255, 111, 97, 0.4);
+            transition: all 0.25s;
+        }
+        
+        .btn-kirim:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 14px 30px rgba(255, 111, 97, 0.5);
+            opacity: 0.95;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(4deg);
+            }
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+        /* Modal Pop-up Pembayaran */
+        
+        .modal-pembayaran {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content-pay {
+            background: white;
+            padding: 28px;
+            border-radius: 28px;
+            max-width: 420px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+        
+        .qris-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 16px;
+            border: 2px solid #e2e8f0;
+            margin: 15px 0;
+        }
+        
+        .bank-info {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            padding: 15px;
+            border-radius: 14px;
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        .btn-salin {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            cursor: pointer;
+            float: right;
+        }
+        
+        .btn-close-modal {
+            background: #e2e8f0;
+            color: var(--dark);
+            border: none;
+            padding: 12px 20px;
+            border-radius: 12px;
+            margin-top: 10px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="hero-cover">
+        <h1>Waypoint Canteen</h1>
+        <p>Layanan Pengantaran Makanan & Kebutuhan Langsung ke Dek Anda</p>
+    </div>
+
+    <div class="container">
+
+        <div class="category-nav">
+            <button class="cat-btn active" onclick="filterMenu('fastfood')"> Fast Food</button>
+            <button class="cat-btn" onclick="filterMenu('softdrink')"> Soft Drink</button>
+            <button class="cat-btn" onclick="filterMenu('snacks')"> Snacks</button>
+            <button class="cat-btn" onclick="filterMenu('fruit')"> Fruit</button>
+            <button class="cat-btn" onclick="filterMenu('cigarette')"> Cigarette</button>
+        </div>
+
+        <div class="menu-container" id="menu-list"></div>
+
+        <div class="form-pesanan">
+            <h3> Keranjang Belanja</h3>
+
+            <div class="ringkasan-pesanan">
+                <ul id="daftar-item">
+                    <li style="list-style: none; color: #64748b; margin-left: -20px;">Belum ada item dipilih</li>
+                </ul>
+                <p style="margin: 10px 0 0 0; border-top: 1px dashed #cbd5e1; padding-top: 10px; font-size: 16px;">
+                    <strong>Total: <span id="total-harga" style="color: var(--accent); font-size: 18px;">Rp 0</span></strong>
+                </p>
+            </div>
+
+            <h3> Detail Data Kru & Kapal</h3>
+            <label for="nama">Nama Kru:</label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap kru" required>
+            <label for="nama-kapal">Nama Kapal:</label>
+            <input type="text" id="nama-kapal" placeholder="Contoh: AS CAROLINA / MV Waypoint" required>
+            <h3> Metode Pembayaran</h3>
+            <div class="payment-options">
+                <label class="payment-card">
+                    <input type="radio" name="pembayaran" value="COD" checked>
+                    <div class="pay-content">
+                        <span>Tunai (COD)</span>
+                    </div>
+                </label>
+                <label class="payment-card">
+                    <input type="radio" name="pembayaran" value="QRIS">
+                    <div class="pay-content">
+                        <span>QRIS / E-Wallet</span>
+                    </div>
+                </label>
+                <label class="payment-card">
+                    <input type="radio" name="pembayaran" value="BCA">
+                    <div class="pay-content">
+                        <span class="pay-icon">🏦</span>
+                        <span>Bank BCA</span>
+                    </div>
+                </label>
+                <label class="payment-card">
+                    <input type="radio" name="pembayaran" value="MANDIRI">
+                    <div class="pay-content">
+                        <span class="pay-icon">🏛️</span>
+                        <span>Bank Mandiri</span>
+                    </div>
+                </label>
+            </div>
+
+            <!-- Tombol diganti memanggil fungsi prosesPembayaran() -->
+            <button class="btn-kirim" onclick="prosesPembayaran()">Lanjut Ke Pembayaran</button>
+
+            <!-- Pop-up Modal Instruksi Pembayaran -->
+            <div class="modal-pembayaran" id="modalPembayaran">
+                <div class="modal-content-pay">
+                    <h3 id="modalTitle" style="margin-top:0; color: var(--primary);">Instruksi Pembayaran</h3>
+                    <div id="modalBody"></div>
+
+                    <!-- Tambahan Input Bukti Pembayaran -->
+                    <div class="upload-bukti-box" style="margin-top: 15px; text-align: left;">
+                        <label for="buktiPembayaran" style="font-weight: bold; font-size: 13px; color: #475569;">
+                Upload Bukti Pembayaran (Opsional/Wajib):
+            </label>
+                        <input type="file" id="buktiPembayaran" accept="image/*" onchange="previewBukti(event)" style="margin-bottom: 10px; font-size: 12px; padding: 8px;">
+                        <div id="previewContainer" style="display: none; text-align: center; margin-bottom: 10px;">
+                            <img id="imgPreview" src="" alt="Preview Bukti" style="max-width: 100%; max-height: 150px; border-radius: 10px; border: 1px solid #cbd5e1;">
+                        </div>
+                    </div>
+
+                    <button class="btn-kirim" onclick="konfirmasiDanKirimWA()">Konfirmasi & Kirim Pesanan (WA)</button>
+                    <button class="btn-close-modal" onclick="tutupModal()">Batal</button>
+                </div>
+            </div>
+            <script>
+                const databaseMenu = [{
+                    nama: "Double Beef Burger",
+                    harga: 45000,
+                    kategori: "fastfood",
+                    gambar: "beefb.jpg"
+                }, {
+                    nama: "Crispy Chicken & Fries",
+                    harga: 40000,
+                    kategori: "fastfood",
+                    gambar: "cris.jpg"
+                }, {
+                    nama: "Pepperoni Pizza",
+                    harga: 150000,
+                    kategori: "fastfood",
+                    gambar: "pepe.jpg"
+                }, {
+                    nama: "1 Pcs Chicken + 1 Rice KFC",
+                    harga: 29000,
+                    kategori: "fastfood",
+                    gambar: "ayam.jpeg"
+                }, {
+                    nama: "KFC Super Besar 1 (1 Pc Chicken + 1 Rice + 1 Coca-Cola Medium)",
+                    harga: 45000,
+                    kategori: "fastfood",
+                    gambar: "spe1.jpeg"
+                }, {
+                    nama: "KFC Super Besar 2 (2 Pc Chicken + 1 Rice + 1 Coca-Cola Medium)",
+                    harga: 55000,
+                    kategori: "fastfood",
+                    gambar: "SPE2.jpeg"
+                }, {
+                    nama: "Soto Betawi",
+                    harga: 25000,
+                    kategori: "fastfood",
+                    gambar: "sobet.jpg"
+                }, {
+                    nama: "Sate Madura",
+                    harga: 30000,
+                    kategori: "fastfood",
+                    gambar: "sate.jpg"
+                }, {
+                    nama: "Coca Cola 390 Ml",
+                    harga: 8000,
+                    kategori: "softdrink",
+                    gambar: "cola.jpg"
+                }, {
+                    nama: "Sprite 390 Ml",
+                    harga: 8000,
+                    kategori: "softdrink",
+                    gambar: "sprite.jpg"
+                }, {
+                    nama: "Fanta 390 Ml",
+                    harga: 8000,
+                    kategori: "softdrink",
+                    gambar: "fanta.jpg"
+                }, {
+                    nama: "Bintang Zero Soft 330 Ml",
+                    harga: 15000,
+                    kategori: "softdrink",
+                    gambar: "bntg.jpg"
+                }, {
+                    nama: "Nipis Madu 330 Ml",
+                    harga: 8000,
+                    kategori: "softdrink",
+                    gambar: "nipis.jpg"
+                }, {
+                    nama: "You C1000 Apple 140ml",
+                    harga: 12000,
+                    kategori: "softdrink",
+                    gambar: "c1000apel.jpg"
+                }, {
+                    nama: "You C1000 Orange 140ml",
+                    harga: 12000,
+                    kategori: "softdrink",
+                    gambar: "c1000jeruk.jpg"
+                }, {
+                    nama: "Lay's",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "lays.jpg"
+                }, {
+                    nama: "Chitato",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "ctt.jpg"
+                }, {
+                    nama: "Piattos",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "piattos.jpg"
+                }, {
+                    nama: "Japota",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "jpt.jpg"
+                }, {
+                    nama: "Sponge Taro",
+                    harga: 12000,
+                    kategori: "snacks",
+                    gambar: "sptr.jpg"
+                }, {
+                    nama: "Sponge Cokelat",
+                    harga: 12000,
+                    kategori: "snacks",
+                    gambar: "spck.jpg"
+                }, {
+                    nama: "Qtela",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "qtela.jpg"
+                }, {
+                    nama: "Pringles",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "pring.jpg"
+                }, {
+                    nama: "Pillows Coklat",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "pilck.jpg"
+                }, {
+                    nama: "Pillows Ubi",
+                    harga: 15000,
+                    kategori: "snacks",
+                    gambar: "pilubi.jpg"
+                }, {
+                    nama: "Apel 1 Pcs",
+                    harga: 35000,
+                    kategori: "fruit",
+                    gambar: "apel.jpg"
+                }, {
+                    nama: "Anggur 1 Pcs",
+                    harga: 50000,
+                    kategori: "fruit",
+                    gambar: "anggur.jpg"
+                }, {
+                    nama: "Jeruk 1 Pcs",
+                    harga: 30000,
+                    kategori: "fruit",
+                    gambar: "jeruk.jpg"
+                }, {
+                    nama: "Alpukat 1 Pcs",
+                    harga: 35000,
+                    kategori: "fruit",
+                    gambar: "alpukat.jpg"
+                }, {
+                    nama: "Semangka 1 Pcs",
+                    harga: 30000,
+                    kategori: "fruit",
+                    gambar: "semangka.jpg"
+                }, {
+                    nama: "Melon 1 pcs",
+                    harga: 45000,
+                    kategori: "fruit",
+                    gambar: "melon.jpg"
+                }, {
+                    nama: "Pisang 1 Pcs",
+                    harga: 25000,
+                    kategori: "fruit",
+                    gambar: "pisang.jpg"
+                }, {
+                    nama: "Nanas 1 Pcs",
+                    harga: 40000,
+                    kategori: "fruit",
+                    gambar: "nanas.jpg"
+                }, {
+                    nama: "Marlboro Red",
+                    harga: 50000,
+                    kategori: "cigarette",
+                    gambar: "mbred.jpg"
+                }, {
+                    nama: "Sampoerna Mild 16",
+                    harga: 40000,
+                    kategori: "cigarette",
+                    gambar: "sm.jpg"
+                }, {
+                    nama: "Gudang Garam Filter",
+                    harga: 30000,
+                    kategori: "cigarette",
+                    gambar: "garpit.webp"
+                }, {
+                    nama: "Magnum Filter",
+                    harga: 27000,
+                    kategori: "cigarette",
+                    gambar: "magnum.jpg"
+                }, {
+                    nama: "Dji Samsoe 12",
+                    harga: 25000,
+                    kategori: "cigarette",
+                    gambar: "djss.jpg"
+                }, {
+                    nama: "Marlboro Filter Black 12",
+                    harga: 28000,
+                    kategori: "cigarette",
+                    gambar: "marlong12.webp"
+                }, {
+                    nama: "Marlboro Filter Black 16",
+                    harga: 37000,
+                    kategori: "cigarette",
+                    gambar: "marlong16.jpg"
+                }, {
+                    nama: "Sampoerna Avolution 20",
+                    harga: 45000,
+                    kategori: "cigarette",
+                    gambar: "sav.jpg"
+                }, {
+                    nama: "LA Mild",
+                    harga: 35000,
+                    kategori: "cigarette",
+                    gambar: "la.webp"
+                }, {
+                    nama: "LA Ice",
+                    harga: 38000,
+                    kategori: "cigarette",
+                    gambar: "la.jpg"
+                }];
+
+                let keranjang = [];
+                let total = 0;
+
+                function renderMenu(kategoriDipilih) {
+                    const menuListContainer = document.getElementById('menu-list');
+                    menuListContainer.innerHTML = '';
+
+                    databaseMenu.forEach(item => {
+                        if (item.kategori === kategoriDipilih) {
+                            const itemHTML = `
+                    <div class="menu-item">
+                        <img src="${item.gambar}" alt="${item.nama}" class="menu-img">
+                        <div class="menu-info">
+                            <h3>${item.nama}</h3>
+                            <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
+                        </div>
+                        <button class="btn-tambah" onclick="tambahKeKeranjang('${item.nama}', ${item.harga})">+ Beli</button>
+                    </div>
+                `;
+                            menuListContainer.innerHTML += itemHTML;
+                        }
+                    });
+                }
+
+                function filterMenu(kategori) {
+                    const tombols = document.querySelectorAll('.cat-btn');
+                    tombols.forEach(btn => btn.classList.remove('active'));
+
+                    event.currentTarget.classList.add('active');
+                    renderMenu(kategori);
+                }
+
+                function tambahKeKeranjang(namaItem, harga) {
+                    keranjang.push({
+                        namaItem,
+                        harga
+                    });
+                    total += harga;
+                    updateUI();
+                }
+
+                function updateUI() {
+                    const daftarItem = document.getElementById('daftar-item');
+                    const totalHarga = document.getElementById('total-harga');
+
+                    if (keranjang.length === 0) {
+                        daftarItem.innerHTML = `<li style="list-style: none; color: #64748b; margin-left: -20px;">Belum ada item dipilih</li>`;
+                    } else {
+                        daftarItem.innerHTML = '';
+                        keranjang.forEach((item) => {
+                            let li = document.createElement('li');
+                            li.textContent = `${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}`;
+                            daftarItem.appendChild(li);
+                        });
+                    }
+                    totalHarga.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+                }
+
+                function prosesPembayaran() {
+                    const nama = document.getElementById('nama').value;
+                    const namaKapal = document.getElementById('nama-kapal').value;
+                    const metode = document.querySelector('input[name="pembayaran"]:checked').value;
+
+                    if (!nama || !namaKapal || keranjang.length === 0) {
+                        alert('Mohon lengkapi data Nama Kru, Nama Kapal, dan pilih minimal satu Menu!');
+                        return;
+                    }
+
+                    if (metode === 'COD') {
+                        konfirmasiDanKirimWA();
+                    } else if (metode === 'QRIS') {
+                        document.getElementById('modalTitle').innerText = 'Pembayaran via QRIS';
+                        document.getElementById('modalBody').innerHTML = `
+            <p style="margin-bottom:5px; font-size: 14px; color: #475569;">Scan QRIS menggunakan E-Wallet atau M-Banking Anda:</p>
+            <img src="qris.jpeg" class="qris-img" alt="QRIS Code">
+            <p><strong>Total Tagihan: <span style="color: var(--accent);">Rp ${total.toLocaleString('id-ID')}</span></strong></p>
+        `;
+                        document.getElementById('modalPembayaran').style.display = 'flex';
+                    } else if (metode === 'BCA' || metode === 'MANDIRI') {
+                        const noRek = metode === 'BCA' ? '8830123456' : '137000987654';
+                        document.getElementById('modalTitle').innerText = `Transfer Bank ${metode}`;
+                        document.getElementById('modalBody').innerHTML = `
+            <div class="bank-info">
+                <button class="btn-salin" onclick="navigator.clipboard.writeText('${noRek}'); alert('Nomor Rekening Disalin!');">Salin</button>
+                <p style="margin:0; font-size:12px; color:#64748b;">Nomor Rekening:</p>
+                <p style="margin:5px 0 0 0; font-size:18px; font-weight:800; color: var(--primary);">${noRek}</p>
+                <p style="margin:5px 0 0 0; font-size:12px; color:#64748b;">a.n Waypoint Canteen Onboard</p>
+            </div>
+            <p><strong>Total Transfer: <span style="color: var(--accent);">Rp ${total.toLocaleString('id-ID')}</span></strong></p>
+        `;
+                        document.getElementById('modalPembayaran').style.display = 'flex';
+                    }
+                }
+
+                function konfirmasiDanKirimWA() {
+                    const nama = document.getElementById('nama').value;
+                    const namaKapal = document.getElementById('nama-kapal').value;
+                    const opsiPembayaran = document.querySelector('input[name="pembayaran"]:checked').value;
+                    const fileBukti = document.getElementById('buktiPembayaran').files[0];
+                    const nomorWA_Dapur = "6285782937698";
+
+                    // URL Web App dari Google Apps Script Anda
+                    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbwPDSPDwgPZj0p5YD-uJ_PcBjG7OrdoqwnsksSHdOyEAJq2L-GIs2uBVhvB3EycZIVL/exec";
+
+                    let daftarPesananTeks = '';
+                    keranjang.forEach((item, index) => {
+                        daftarPesananTeks += `${index + 1}. ${item.namaItem} `;
+                    });
+
+                    // Data yang dikirim ke Google Sheets
+                    const payload = {
+                        tanggal: new Date().toLocaleString('id-ID'),
+                        nama: nama,
+                        namaKapal: namaKapal,
+                        pesanan: daftarPesananTeks,
+                        total: total,
+                        metode: opsiPembayaran
+                    };
+
+                    // 1. Kirim data ke Google Sheets (Background process)
+                    fetch(URL_GOOGLE_SCRIPT, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    }).then(() => {
+                        console.log("Data berhasil disimpan ke Google Sheets!");
+                    }).catch(err => {
+                        console.error("Gagal menyimpan ke Sheets:", err);
+                    });
+
+                    // 2. Format & Kirim Pesan ke WhatsApp
+                    let teksMenuWA = '';
+                    keranjang.forEach((item, index) => {
+                        teksMenuWA += `${index + 1}. ${item.namaItem}%0A`;
+                    });
+
+                    let statusBukti = "Tanpa Lampiran (COD / Transfer Langsung)";
+                    if (fileBukti) {
+                        statusBukti = `Ada (${fileBukti.name}) - *Foto bukti dikirimkan setelah pesan ini*`;
+                    }
+
+                    const pesan = `*WAYPOINT CANTEEN ORDER*%0A%0A` +
+                        `*Nama Kru:* ${nama}%0A` +
+                        `*Nama Kapal:* ${namaKapal}%0A%0A` +
+                        `*Daftar Pesanan:*%0A${teksMenuWA}%0A` +
+                        `*Total Tagihan:* Rp ${total.toLocaleString('id-ID')}%0A` +
+                        `*Metode Pembayaran:* ${opsiPembayaran}%0A` +
+                        `*Bukti Pembayaran:* ${statusBukti}%0A%0A` +
+                        `_Status: Menunggu Pengantaran & Verifikasi Pembayaran_`;
+
+                    window.open(`https://api.whatsapp.com/send?phone=${nomorWA_Dapur}&text=${pesan}`, '_blank');
+                }
+                renderMenu('fastfood');
+            </script>

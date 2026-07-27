@@ -734,6 +734,15 @@
                     updateUI();
                 }
 
+                function hapusDariKeranjang(index) {
+                    total -= keranjang[index].harga; // Kurangi total sesuai harga item yang dihapus
+                    keranjang.splice(index, 1); // Hapus item dari daftar keranjang
+                    updateUI(); // Perbarui tampilan UI
+                }
+
+                let li = document.createElement('li');
+                li.textContent = `${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}`;
+
                 function updateUI() {
                     const daftarItem = document.getElementById('daftar-item');
                     const totalHarga = document.getElementById('total-harga');
@@ -742,9 +751,28 @@
                         daftarItem.innerHTML = `<li style="list-style: none; color: #64748b; margin-left: -20px;">Belum ada item dipilih</li>`;
                     } else {
                         daftarItem.innerHTML = '';
-                        keranjang.forEach((item) => {
+                        keranjang.forEach((item, index) => {
                             let li = document.createElement('li');
-                            li.textContent = `${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}`;
+                            li.style.display = 'flex';
+                            li.style.justifyContent = 'space-between';
+                            li.style.alignItems = 'center';
+                            li.style.marginBottom = '8px';
+
+                            li.innerHTML = `
+                <span>${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}</span>
+                <button onclick="hapusDariKeranjang(${index})" title="Hapus pesanan" style="
+                    background: transparent;
+                    color: #ef4444;
+                    border: none;
+                    padding: 2px 8px;
+                    border-radius: 50%;
+                    cursor: pointer;
+                    font-size: 16px;
+                    font-weight: bold;
+                    margin-left: 10px;
+                    transition: all 0.2s;
+                " onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='transparent'">✕</button>
+            `;
                             daftarItem.appendChild(li);
                         });
                     }

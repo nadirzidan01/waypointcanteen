@@ -19,7 +19,6 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
             padding: 0;
-            /* FOTO BACKGROUND UTAMA HALAMAN */
             background: linear-gradient(rgba(243, 247, 250, 0.75), rgba(226, 232, 240, 0.85)), url('https://images.unsplash.com/photo-1548574505-5e239809ee19?auto=format&fit=crop&w=1200&q=80');
             background-size: cover;
             background-position: center;
@@ -27,7 +26,6 @@
             background-repeat: no-repeat;
             color: var(--dark);
         }
-        /* Premium Hero Cover */
         
         .hero-cover {
             position: relative;
@@ -39,13 +37,6 @@
             padding: 3.5rem 1.5rem;
             border-radius: 0 0 40px 40px;
             box-shadow: 0 20px 40px rgba(15, 76, 129, 0.3);
-        }
-        
-        .hero-icon {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-            display: inline-block;
-            animation: float 4s ease-in-out infinite;
         }
         
         .hero-cover h1 {
@@ -70,7 +61,6 @@
             margin: 0 auto;
             padding: 20px 15px;
         }
-        /* Navigasi Kategori Kapal */
         
         .category-nav {
             display: flex;
@@ -112,7 +102,6 @@
             box-shadow: 0 8px 20px rgba(15, 76, 129, 0.4);
             transform: translateY(-2px);
         }
-        /* Menu List dengan Transparansi Efek Kaca agar Foto Latar Terlihat */
         
         .menu-container {
             margin-top: 5px;
@@ -183,7 +172,6 @@
             transform: scale(1.05);
             box-shadow: 0 6px 16px rgba(31, 138, 112, 0.35);
         }
-        /* Formulir Pesanan */
         
         .form-pesanan {
             background: rgba(255, 255, 255, 0.85);
@@ -253,7 +241,6 @@
             font-size: 14px;
             font-weight: 600;
         }
-        /* Pilihan Pembayaran */
         
         .payment-options {
             display: grid;
@@ -325,19 +312,6 @@
             opacity: 0.95;
         }
         
-        @keyframes float {
-            0% {
-                transform: translateY(0px) rotate(0deg);
-            }
-            50% {
-                transform: translateY(-10px) rotate(4deg);
-            }
-            100% {
-                transform: translateY(0px) rotate(0deg);
-            }
-        }
-        /* Modal Pop-up Pembayaran */
-        
         .modal-pembayaran {
             display: none;
             position: fixed;
@@ -400,6 +374,24 @@
             cursor: pointer;
             width: 100%;
             font-weight: 700;
+        }
+        
+        .payment-notice {
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            color: #856404;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            margin-bottom: 15px;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .payment-notice-icon {
+            font-size: 20px;
         }
     </style>
 </head>
@@ -470,7 +462,6 @@
                 </label>
             </div>
 
-            <!-- Tombol diganti memanggil fungsi prosesPembayaran() -->
             <button class="btn-kirim" onclick="prosesPembayaran()">Lanjut Ke Pembayaran</button>
 
             <!-- Pop-up Modal Instruksi Pembayaran -->
@@ -479,21 +470,11 @@
                     <h3 id="modalTitle" style="margin-top:0; color: var(--primary);">Instruksi Pembayaran</h3>
                     <div id="modalBody"></div>
 
-                    <!-- Tambahan Input Bukti Pembayaran -->
-                    <div class="upload-bukti-box" style="margin-top: 15px; text-align: left;">
-                        <label for="buktiPembayaran" style="font-weight: bold; font-size: 13px; color: #475569;">
-                Upload Bukti Pembayaran (Wajib):
-            </label>
-                        <input type="file" id="buktiPembayaran" accept="image/*" onchange="previewBukti(event)" style="margin-bottom: 10px; font-size: 12px; padding: 8px;">
-                        <div id="previewContainer" style="display: none; text-align: center; margin-bottom: 10px;">
-                            <img id="imgPreview" src="" alt="Preview Bukti" style="max-width: 100%; max-height: 150px; border-radius: 10px; border: 1px solid #cbd5e1;">
-                        </div>
-                    </div>
-
-                    <button class="btn-kirim" onclick="konfirmasiDanKirimWA()">Konfirmasi & Kirim Pesanan (WA)</button>
+                    <button class="btn-kirim" onclick="konfirmasiDanKirimWA()" style="margin-top: 15px;">Konfirmasi & Kirim Pesanan (WA)</button>
                     <button class="btn-close-modal" onclick="tutupModal()">Batal</button>
                 </div>
             </div>
+
             <script>
                 const databaseMenu = [{
                     nama: "Double Beef Burger",
@@ -785,6 +766,10 @@
                     } else if (metode === 'QRIS') {
                         document.getElementById('modalTitle').innerText = 'Pembayaran via QRIS';
                         document.getElementById('modalBody').innerHTML = `
+            <div class="payment-notice">
+                <span class="payment-notice-icon">⚠️</span>
+                <div><strong>Penting:</strong> Setelah pembayaran selesai, harap kirimkan foto bukti transaksi Anda via WhatsApp.</div>
+            </div>
             <p style="margin-bottom:5px; font-size: 14px; color: #475569;">Scan QRIS menggunakan E-Wallet atau M-Banking Anda:</p>
             <img src="qris.jpeg" class="qris-img" alt="QRIS Code">
             <p><strong>Total Tagihan: <span style="color: var(--accent);">Rp ${total.toLocaleString('id-ID')}</span></strong></p>
@@ -794,6 +779,10 @@
                         const noRek = metode === 'BCA' ? '8830123456' : '137000987654';
                         document.getElementById('modalTitle').innerText = `Transfer Bank ${metode}`;
                         document.getElementById('modalBody').innerHTML = `
+            <div class="payment-notice">
+                <span class="payment-notice-icon">⚠️</span>
+                <div><strong>Penting:</strong> Setelah mentransfer, silakan kirimkan bukti pembayaran Anda via WhatsApp agar pesanan diproses.</div>
+            </div>
             <div class="bank-info">
                 <button class="btn-salin" onclick="navigator.clipboard.writeText('${noRek}'); alert('Nomor Rekening Disalin!');">Salin</button>
                 <p style="margin:0; font-size:12px; color:#64748b;">Nomor Rekening:</p>
@@ -806,32 +795,32 @@
                     }
                 }
 
+                function tutupModal() {
+                    document.getElementById('modalPembayaran').style.display = 'none';
+                }
+
                 function konfirmasiDanKirimWA() {
                     const nama = document.getElementById('nama').value;
                     const namaKapal = document.getElementById('nama-kapal').value;
                     const opsiPembayaran = document.querySelector('input[name="pembayaran"]:checked').value;
-                    const fileBukti = document.getElementById('buktiPembayaran').files[0];
                     const nomorWA_Dapur = "6285782937698";
 
-                    // URL Web App dari Google Apps Script Anda
-                    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbyzN3OPSjcVZ1Iqm8LEDq1cA4T0SkD2eJgVsGAmx0syoghNpr3FpMd0Tecvw5-1wFzu/exec";
+                    const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzweVd0K9cw1cBGRraPWHjPkq88I3jrVPx_3D1LhSLBzQGXwT5YbPDRHXFEEfmsv8E/exec";
 
                     let daftarPesananTeks = '';
                     keranjang.forEach((item, index) => {
                         daftarPesananTeks += `${index + 1}. ${item.namaItem} `;
                     });
 
-                    // Data yang dikirim ke Google Sheets
                     const payload = {
                         tanggal: new Date().toLocaleString('id-ID'),
                         nama: nama,
                         namaKapal: namaKapal,
                         pesanan: daftarPesananTeks,
-                        total: total,
+                        total: "Rp " + total.toLocaleString('id-ID'),
                         metode: opsiPembayaran
                     };
 
-                    // 1. Kirim data ke Google Sheets (Background process)
                     fetch(URL_GOOGLE_SCRIPT, {
                         method: 'POST',
                         mode: 'no-cors',
@@ -845,27 +834,25 @@
                         console.error("Gagal menyimpan ke Sheets:", err);
                     });
 
-                    // 2. Format & Kirim Pesan ke WhatsApp
                     let teksMenuWA = '';
                     keranjang.forEach((item, index) => {
                         teksMenuWA += `${index + 1}. ${item.namaItem}%0A`;
                     });
-
-                    let statusBukti = "Tanpa Lampiran (COD / Transfer Langsung)";
-                    if (fileBukti) {
-                        statusBukti = `Ada (${fileBukti.name}) - *Foto bukti dikirimkan setelah pesan ini*`;
-                    }
 
                     const pesan = `*WAYPOINT STORE ORDER*%0A%0A` +
                         `*Nama Kru:* ${nama}%0A` +
                         `*Nama Kapal:* ${namaKapal}%0A%0A` +
                         `*Daftar Pesanan:*%0A${teksMenuWA}%0A` +
                         `*Total Tagihan:* Rp ${total.toLocaleString('id-ID')}%0A` +
-                        `*Metode Pembayaran:* ${opsiPembayaran}%0A` +
-                        `*Bukti Pembayaran:* ${statusBukti}%0A%0A` +
-                        `_Status: Menunggu Pengantaran & Verifikasi Pembayaran_`;
+                        `*Metode Pembayaran:* ${opsiPembayaran}%0A%0A` +
+                        `_Status: Menunggu Pengantaran & Bukti Pembayaran via WA_`;
 
                     window.open(`https://api.whatsapp.com/send?phone=${nomorWA_Dapur}&text=${pesan}`, '_blank');
                 }
                 renderMenu('fastfood');
             </script>
+        </div>
+    </div>
+</body>
+
+</html>

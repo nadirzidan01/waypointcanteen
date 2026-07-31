@@ -393,6 +393,34 @@
         .payment-notice-icon {
             font-size: 20px;
         }
+        /* Animasi objek terbang ke keranjang */
+        
+        .flying-item {
+            position: fixed;
+            z-index: 9999;
+            border-radius: 50%;
+            object-fit: cover;
+            pointer-events: none;
+            transition: all 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+        /* Animasi membal (bounce) pada keranjang belanja */
+        
+        @keyframes cartBounce {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.03);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .cart-bounce {
+            animation: cartBounce 0.3s ease-in-out;
+        }
     </style>
 </head>
 
@@ -702,16 +730,19 @@
 
                     databaseMenu.forEach(item => {
                         if (item.kategori === kategoriDipilih) {
+                            // Mengatasi tanda petik tunggal (') pada nama makanan seperti Lay's
+                            const namaAman = item.nama.replace(/'/g, "\\'");
+
                             const itemHTML = `
-                    <div class="menu-item">
-                        <img src="${item.gambar}" alt="${item.nama}" class="menu-img">
-                        <div class="menu-info">
-                            <h3>${item.nama}</h3>
-                            <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
-                        </div>
-                        <button class="btn-tambah" onclick="tambahKeKeranjang('${item.nama}', ${item.harga})">+ Beli</button>
+                <div class="menu-item">
+                    <img src="${item.gambar}" alt="${item.nama}" class="menu-img">
+                    <div class="menu-info">
+                        <h3>${item.nama}</h3>
+                        <p>Rp ${item.harga.toLocaleString('id-ID')}</p>
                     </div>
-                `;
+                    <button class="btn-tambah" onclick="tambahKeKeranjang('${namaAman}', ${item.harga}, '${item.gambar}', this)">+ Beli</button>
+                </div>
+            `;
                             menuListContainer.innerHTML += itemHTML;
                         }
                     });
@@ -725,7 +756,13 @@
                     renderMenu(kategori);
                 }
 
-                function tambahKeKeranjang(namaItem, harga) {
+                function tambahKeKeranjang(namaItem, harga, gambar, btnElement) {
+                    // 1. Jalankan animasi objek terbang
+                    if (btnElement) {
+                        animasiKeKeranjang(btnElement, gambar);
+                    }
+
+                    // 2. Tambahkan data ke keranjang
                     keranjang.push({
                         namaItem,
                         harga
@@ -734,14 +771,55 @@
                     updateUI();
                 }
 
-                function hapusDariKeranjang(index) {
-                    total -= keranjang[index].harga; // Kurangi total sesuai harga item yang dihapus
-                    keranjang.splice(index, 1); // Hapus item dari daftar keranjang
-                    updateUI(); // Perbarui tampilan UI
+                function animasiKeKeranjang(btnElement, imgSrc) {
+                    const menuItem = btnElement.closest('.menu-item');
+                    const imgOriginal = menuItem.querySelector('.menu-img');
+                    const targetCart = document.querySelector('.form-pesanan');
+
+                    if (!imgOriginal || !targetCart) return;
+
+                    // Ambil koordinat sumber dan tujuan
+                    const rectStart = imgOriginal.getBoundingClientRect();
+                    const rectEnd = targetCart.getBoundingClientRect();
+
+                    // Buat elemen bayangan/klon gambar untuk terbang
+                    const flyingImg = document.createElement('img');
+                    flyingImg.src = imgSrc;
+                    flyingImg.className = 'flying-item';
+                    flyingImg.style.left = `${rectStart.left}px`;
+                    flyingImg.style.top = `${rectStart.top}px`;
+                    flyingImg.style.width = `${rectStart.width}px`;
+                    flyingImg.style.height = `${rectStart.height}px`;
+
+                    document.body.appendChild(flyingImg);
+
+                    // Trigger pergerakan menuju posisi keranjang
+                    requestAnimationFrame(() => {
+                        flyingImg.style.left = `${rectEnd.left + (rectEnd.width / 2) - 20}px`;
+                        flyingImg.style.top = `${rectEnd.top + 20}px`;
+                        flyingImg.style.width = '30px';
+                        flyingImg.style.height = '30px';
+                        flyingImg.style.opacity = '0.3';
+                    });
+
+                    // Setelah animasi selesai, bersihkan elemen & berikan efek bounce pada keranjang
+                    setTimeout(() => {
+                        flyingImg.remove();
+                        targetCart.classList.add('cart-bounce');
+                        setTimeout(() => targetCart.classList.remove('cart-bounce'), 300);
+                    }, 700);
                 }
 
-                let li = document.createElement('li');
-                li.textContent = `${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}`;
+                function hapusSatuItem(namaItem) {
+                    // Cari indeks pertama dari item yang cocok di dalam array keranjang
+                    const index = keranjang.findIndex(item => item.namaItem === namaItem);
+
+                    if (index !== -1) {
+                        total -= keranjang[index].harga; // Kurangi total dari harga satuan
+                        keranjang.splice(index, 1); // Hapus 1 buah item tersebut
+                        updateUI(); // Refresh tampilan
+                    }
+                }
 
                 function updateUI() {
                     const daftarItem = document.getElementById('daftar-item');
@@ -751,16 +829,36 @@
                         daftarItem.innerHTML = `<li style="list-style: none; color: #64748b; margin-left: -20px;">Belum ada item dipilih</li>`;
                     } else {
                         daftarItem.innerHTML = '';
-                        keranjang.forEach((item, index) => {
+
+                        // 1. Kelompokkan item yang sama berdasarkan nama
+                        const itemDikelompokkan = keranjang.reduce((acc, item) => {
+                            if (!acc[item.namaItem]) {
+                                acc[item.namaItem] = {
+                                    namaItem: item.namaItem,
+                                    hargaSatuan: item.harga,
+                                    jumlah: 0,
+                                    totalHargaItem: 0
+                                };
+                            }
+                            acc[item.namaItem].jumlah += 1;
+                            acc[item.namaItem].totalHargaItem += item.harga;
+                            return acc;
+                        }, {});
+
+                        // 2. Tampilkan item yang sudah dikelompokkan
+                        Object.values(itemDikelompokkan).forEach((itemGroup) => {
                             let li = document.createElement('li');
                             li.style.display = 'flex';
                             li.style.justifyContent = 'space-between';
                             li.style.alignItems = 'center';
                             li.style.marginBottom = '8px';
 
+                            // Menambahkan keterangan (x2, x3, dst.) jika item lebih dari 1
+                            const qtyText = itemGroup.jumlah > 1 ? ` <b>(x${itemGroup.jumlah})</b>` : '';
+
                             li.innerHTML = `
-                <span>${item.namaItem} - Rp ${item.harga.toLocaleString('id-ID')}</span>
-                <button onclick="hapusDariKeranjang(${index})" title="Hapus pesanan" style="
+                <span>${itemGroup.namaItem}${qtyText} - Rp ${itemGroup.totalHargaItem.toLocaleString('id-ID')}</span>
+                <button onclick="hapusSatuItem('${itemGroup.namaItem}')" title="Kurangi/Hapus pesanan" style="
                     background: transparent;
                     color: #ef4444;
                     border: none;
@@ -835,11 +933,21 @@
 
                     const URL_GOOGLE_SCRIPT = "https://script.google.com/macros/s/AKfycbzweVd0K9cw1cBGRraPWHjPkq88I3jrVPx_3D1LhSLBzQGXwT5YbPDRHXFEEfmsv8E/exec";
 
-                    let daftarPesananTeks = '';
-                    keranjang.forEach((item, index) => {
-                        daftarPesananTeks += `${index + 1}. ${item.namaItem} `;
-                    });
+                    // 1. Kelompokkan item di keranjang berdasarkan nama dan jumlahnya
+                    const itemDikelompokkan = keranjang.reduce((acc, item) => {
+                        acc[item.namaItem] = (acc[item.namaItem] || 0) + 1;
+                        return acc;
+                    }, {});
 
+                    // 2. Format teks daftar pesanan ringkas untuk Google Sheets
+                    let daftarPesananTeks = '';
+                    let noSheet = 1;
+                    for (const [namaItem, jumlah] of Object.entries(itemDikelompokkan)) {
+                        daftarPesananTeks += `${noSheet}. ${namaItem} (x${jumlah}) `;
+                        noSheet++;
+                    }
+
+                    // Payload untuk dikirim ke Google Sheets
                     const payload = {
                         tanggal: new Date().toLocaleString('id-ID'),
                         nama: nama,
@@ -862,10 +970,14 @@
                         console.error("Gagal menyimpan ke Sheets:", err);
                     });
 
+                    // 3. Format teks daftar pesanan ringkas untuk WhatsApp
                     let teksMenuWA = '';
-                    keranjang.forEach((item, index) => {
-                        teksMenuWA += `${index + 1}. ${item.namaItem}%0A`;
-                    });
+                    let noWA = 1;
+                    for (const [namaItem, jumlah] of Object.entries(itemDikelompokkan)) {
+                        const qtyText = jumlah > 1 ? ` *(x${jumlah})*` : '';
+                        teksMenuWA += `${noWA}. ${namaItem}${qtyText}%0A`;
+                        noWA++;
+                    }
 
                     const pesan = `*WAYPOINT STORE ORDER*%0A%0A` +
                         `*Nama Kru:* ${nama}%0A` +

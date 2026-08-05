@@ -6,395 +6,455 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Waypoint Indonesia Store - Order Here</title>
     <style>
-         :root {
-            --primary: #0f4c81;
-            --primary-dark: #0a3356;
-            --secondary: #1f8a70;
-            --accent: #ff6f61;
-            --dark: #1e293b;
-            --light-bg: #f8fafc;
+        :root {
+            --primary: #0b3d5c;
+            --primary-mid: #1565a0;
+            --primary-light: #1e88c8;
+            --secondary: #0d9488;
+            --accent: #f97316;
+            --dark: #0f172a;
+            --light-bg: #f1f5f9;
             --text-muted: #64748b;
             --card-bg: #ffffff;
-            --border-color: #cbd5e1;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+            --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+            --shadow-lg: 0 12px 32px rgba(15, 23, 42, 0.12);
+            --radius: 14px;
+            --radius-sm: 10px;
         }
-        
+
         * {
             box-sizing: border-box;
         }
-        
+
         body {
             font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
             margin: 0;
             padding: 0;
-            background-color: var(--light-bg);
+            background: linear-gradient(180deg, #e8f0f7 0%, #f1f5f9 40%, #f8fafc 100%);
             color: var(--dark);
-            line-height: 1.5;
+            line-height: 1.55;
+            min-height: 100vh;
         }
+
         /* --- NAVBAR TOP --- */
-        
         .top-navbar {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 10px 5%;
-            background: #e2e8f0;
-            border-bottom: 2px solid var(--border-color);
+            padding: 12px 5%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
             position: sticky;
             top: 0;
             z-index: 100;
+            box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
         }
-        
+
         .brand-logo-container {
             display: flex;
             align-items: center;
         }
-        
+
         .brand-logo {
-            height: 75px;
+            height: 68px;
             width: auto;
             object-fit: contain;
-            transition: height 0.3s ease;
+            transition: height 0.3s ease, transform 0.2s ease;
         }
-        
+
+        .brand-logo:hover {
+            transform: scale(1.03);
+        }
+
         .cart-badge-btn {
-            background: #ffffff;
-            border: 1px solid var(--border-color);
-            padding: 8px 16px;
-            border-radius: 20px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+            border: none;
+            padding: 10px 18px;
+            border-radius: 50px;
             font-weight: 700;
             font-size: 13px;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 8px;
-            color: var(--dark);
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
-            transition: all 0.2s;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(11, 61, 92, 0.3);
+            transition: all 0.25s ease;
         }
-        
+
         .cart-badge-btn:hover {
-            background: #f1f5f9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(11, 61, 92, 0.4);
         }
+
         /* --- SECTION HOME / HERO --- */
-        
         .home-section {
             text-align: center;
-            padding: 30px 20px 10px 20px;
-            background-color: #ffffff;
-            border-bottom: 1px solid var(--border-color);
+            padding: 36px 20px 24px;
+            background: linear-gradient(160deg, #0b3d5c 0%, #1565a0 55%, #0d9488 100%);
+            color: #ffffff;
+            position: relative;
+            overflow: hidden;
         }
-        
+
+        .home-section::before {
+            content: '';
+            position: absolute;
+            top: -40%;
+            right: -10%;
+            width: 380px;
+            height: 380px;
+            background: radial-gradient(circle, rgba(255,255,255,0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .home-section::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(13,148,136,0.25) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
         .breadcrumb {
             font-size: 12px;
-            color: var(--text-muted);
-            margin-bottom: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
         }
-        
+
         .home-title {
-            font-size: 28px;
+            font-size: 30px;
             font-weight: 800;
-            margin: 0 0 6px 0;
-            color: var(--primary);
-            letter-spacing: 0.5px;
+            margin: 0 0 8px 0;
+            color: #ffffff;
+            letter-spacing: 0.6px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
         }
-        
+
         .home-subtitle {
             font-size: 14px;
-            color: var(--text-muted);
-            margin: 0;
+            color: rgba(255, 255, 255, 0.85);
+            margin: 0 0 4px 0;
+            position: relative;
+            z-index: 1;
         }
-        /* --- MAIN CONTAINER & BACKGROUND KAPAL UNTUK MENU UTAMA --- */
-        
+
+        /* --- MAIN CONTAINER --- */
         .container {
             max-width: 1100px;
-            margin: 20px auto;
-            padding: 24px;
-            border-radius: 16px;
-            /* BACKGROUND GAMBAR KAPAL */
-            /* Menggunakan overlay putih transparan agar menu/teks di atasnya tetap terlihat kontras */
-            /* Ganti 'gambar-kapal.jpg' dengan nama/link file gambar kapal Anda */
-            background: linear-gradient(rgba(248, 250, 252, 0.85), rgba(248, 250, 252, 0.85)), url('gambar-kapal.jpg') center/cover no-repeat;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-            border: 1px solid var(--border-color);
+            margin: -18px auto 30px;
+            padding: 28px 24px;
+            border-radius: 20px;
+            background: linear-gradient(rgba(255, 255, 255, 0.92), rgba(255, 255, 255, 0.92)), url('gambar-kapal.jpg') center/cover no-repeat;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 2;
         }
+
         /* --- CATEGORY NAVIGATION --- */
-        
         .category-wrapper {
-            margin-bottom: 25px;
+            margin-bottom: 28px;
             background: #ffffff;
-            padding: 8px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: var(--shadow-sm);
             border: 1px solid var(--border-color);
         }
-        
+
         .category-nav {
             display: flex;
             overflow-x: auto;
-            gap: 8px;
+            gap: 6px;
             padding: 2px;
             scrollbar-width: none;
             scroll-behavior: smooth;
             width: 100%;
             justify-content: center;
         }
-        
+
         .category-nav::-webkit-scrollbar {
             display: none;
         }
-        
+
         .cat-btn {
-            background: #f8fafc;
-            border: 1px solid var(--border-color);
-            padding: 10px 18px;
-            border-radius: 20px;
+            background: transparent;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 40px;
             white-space: nowrap;
             cursor: pointer;
             font-weight: 700;
             color: var(--text-muted);
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
             font-size: 13px;
         }
-        
+
         .cat-btn:hover {
             background: #f1f5f9;
             color: var(--dark);
         }
-        
+
         .cat-btn.active {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
             color: white;
-            border-color: var(--primary);
-            box-shadow: 0 3px 10px rgba(15, 76, 129, 0.2);
+            box-shadow: 0 4px 14px rgba(11, 61, 92, 0.28);
         }
+
         /* --- MENU CATALOG (GRID LAYOUT) --- */
-        
         .menu-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-            gap: 20px;
-            margin-top: 15px;
+            gap: 22px;
+            margin-top: 10px;
         }
-        
+
         .menu-item {
             background: var(--card-bg);
-            border-radius: 12px;
-            padding: 14px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+            border-radius: var(--radius);
+            padding: 0;
+            box-shadow: var(--shadow-sm);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            transition: transform 0.28s ease, box-shadow 0.28s ease;
             border: 1px solid var(--border-color);
+            overflow: hidden;
         }
-        
+
         .menu-item:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
         }
-        
+
         .menu-img {
             width: 100%;
-            height: 160px;
-            border-radius: 8px;
+            height: 168px;
+            border-radius: 0;
             object-fit: cover;
-            margin-bottom: 12px;
-            background: #f8fafc;
+            margin-bottom: 0;
+            background: #f1f5f9;
+            transition: transform 0.4s ease;
         }
-        
+
+        .menu-item:hover .menu-img {
+            transform: scale(1.04);
+        }
+
         .menu-info {
             flex-grow: 1;
-            margin-bottom: 12px;
+            padding: 14px 14px 8px;
+            margin-bottom: 0;
         }
-        
+
         .menu-info h3 {
             margin: 0 0 6px 0;
             font-size: 15px;
             font-weight: 700;
             color: var(--dark);
-            line-height: 1.3;
+            line-height: 1.35;
         }
-        
+
         .menu-info p {
             margin: 0;
-            color: var(--text-muted);
-            font-weight: 600;
-            font-size: 13px;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 14px;
         }
-        
+
         .menu-info .price-usd {
             color: var(--text-muted);
             font-size: 12px;
             font-weight: 500;
         }
-        
+
         .btn-tambah {
-            background-color: #ffffff;
-            color: var(--primary);
-            border: 1px solid var(--primary);
-            padding: 8px 12px;
-            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+            color: white;
+            border: none;
+            padding: 11px 14px;
+            border-radius: 0 0 var(--radius) var(--radius);
             cursor: pointer;
             font-weight: 700;
             font-size: 13px;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
             width: 100%;
             text-align: center;
+            letter-spacing: 0.3px;
         }
-        
+
         .btn-tambah:hover {
-            background-color: var(--primary);
-            color: white;
+            background: linear-gradient(135deg, var(--primary-dark, #08304a) 0%, var(--primary) 100%);
+            filter: brightness(1.08);
         }
+
         /* --- FORM & SHOPPING CART --- */
-        
         .form-pesanan {
             background: var(--card-bg);
-            padding: 24px;
-            border-radius: 16px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.04);
+            padding: 28px;
+            border-radius: 18px;
+            box-shadow: var(--shadow-md);
             margin-top: 40px;
             border: 1px solid var(--border-color);
         }
-        
+
         .form-pesanan h3 {
             margin-top: 0;
             margin-bottom: 16px;
-            padding-bottom: 8px;
+            padding-bottom: 10px;
             border-bottom: 2px solid #f1f5f9;
-            font-size: 16px;
-            color: var(--dark);
+            font-size: 17px;
+            color: var(--primary);
             font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
-        
+
         label {
             display: block;
-            margin-bottom: 4px;
+            margin-bottom: 5px;
             font-weight: 700;
-            font-size: 12px;
+            font-size: 11px;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
-        
+
         input,
         select {
             width: 100%;
-            padding: 10px 14px;
+            padding: 12px 14px;
             margin-bottom: 16px;
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            border: 1.5px solid var(--border-color);
+            border-radius: var(--radius-sm);
             box-sizing: border-box;
-            font-size: 13px;
+            font-size: 14px;
             background: #f8fafc;
             color: var(--dark);
             transition: all 0.2s;
         }
-        
+
         input:focus,
         select:focus {
             outline: none;
-            border-color: var(--primary);
+            border-color: var(--primary-mid);
             background: white;
-            box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+            box-shadow: 0 0 0 4px rgba(21, 101, 160, 0.12);
         }
-        
+
         .ringkasan-pesanan {
-            background: #f8fafc;
-            padding: 15px;
-            border-radius: 12px;
-            margin-bottom: 20px;
+            background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
+            padding: 18px;
+            border-radius: 14px;
+            margin-bottom: 22px;
             border: 1px solid var(--border-color);
         }
-        
+
         .ringkasan-pesanan ul {
             padding-left: 0;
             margin: 0 0 12px 0;
             list-style: none;
         }
-        
+
         .ringkasan-pesanan li {
             margin-bottom: 8px;
             font-size: 13px;
             font-weight: 600;
             color: var(--dark);
         }
-        
+
         .fee-info {
-            font-size: 12px;
+            font-size: 13px;
             color: var(--text-muted);
-            margin: 8px 0;
-            padding-top: 8px;
+            margin: 10px 0;
+            padding-top: 10px;
             border-top: 1px dashed var(--border-color);
             display: flex;
             justify-content: space-between;
         }
+
         /* --- PAYMENT OPTIONS --- */
-        
         .payment-options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 12px;
+            margin-bottom: 22px;
         }
-        
+
         .payment-card {
-            border: 1px solid var(--border-color);
-            border-radius: 10px;
-            padding: 12px;
+            border: 1.5px solid var(--border-color);
+            border-radius: 12px;
+            padding: 14px 12px;
             text-align: center;
             cursor: pointer;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
             background: #ffffff;
         }
-        
+
         .payment-card:hover {
-            border-color: #cbd5e1;
-            background: #f8fafc;
+            border-color: var(--primary-light);
+            background: #f0f7ff;
+            transform: translateY(-2px);
         }
-        
+
         .payment-card input[type="radio"] {
             display: none;
         }
-        
+
         .payment-card span {
-            font-size: 12px;
+            font-size: 12.5px;
             font-weight: 700;
             color: var(--text-muted);
             display: block;
         }
-        
+
         .payment-card:has(input[type="radio"]:checked) {
             border-color: var(--primary);
-            background-color: #f0f7ff;
+            background: linear-gradient(145deg, #eef6ff 0%, #e0f0ff 100%);
+            box-shadow: 0 0 0 3px rgba(21, 101, 160, 0.15);
         }
-        
+
         .payment-card:has(input[type="radio"]:checked) span {
             color: var(--primary);
         }
-        
+
         .btn-kirim {
-            background-color: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
             color: white;
             width: 100%;
-            padding: 14px;
+            padding: 15px;
             border: none;
-            border-radius: 10px;
+            border-radius: 12px;
             font-size: 14px;
             font-weight: 800;
             cursor: pointer;
-            box-shadow: 0 5px 15px rgba(15, 76, 129, 0.2);
-            transition: all 0.2s;
+            box-shadow: 0 6px 18px rgba(11, 61, 92, 0.3);
+            transition: all 0.25s ease;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
+            letter-spacing: 0.6px;
         }
-        
+
         .btn-kirim:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-1px);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(11, 61, 92, 0.4);
+            filter: brightness(1.06);
         }
+
         /* --- MODAL --- */
-        
         .modal-pembayaran {
             display: none;
             position: fixed;
@@ -402,80 +462,98 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(6px);
             z-index: 1000;
             justify-content: center;
             align-items: center;
         }
-        
+
         .modal-content-pay {
             background: white;
-            padding: 22px;
-            border-radius: 16px;
-            max-width: 380px;
-            width: 90%;
+            padding: 26px;
+            border-radius: 18px;
+            max-width: 390px;
+            width: 92%;
             text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.22);
+            animation: modalIn 0.3s ease;
         }
-        
+
+        @keyframes modalIn {
+            from {
+                opacity: 0;
+                transform: scale(0.94) translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
         .qris-img {
-            width: 170px;
-            height: 170px;
-            border-radius: 10px;
+            width: 180px;
+            height: 180px;
+            border-radius: 12px;
             border: 1px solid var(--border-color);
-            margin: 12px 0;
+            margin: 14px 0;
+            box-shadow: var(--shadow-sm);
         }
-        
+
         .bank-info {
             background: #f8fafc;
-            border: 1px dashed #cbd5e1;
-            padding: 10px 12px;
-            border-radius: 8px;
-            margin: 12px 0;
+            border: 1.5px dashed #cbd5e1;
+            padding: 12px 14px;
+            border-radius: 10px;
+            margin: 14px 0;
             text-align: left;
         }
-        
+
         .btn-salin {
-            background: var(--primary);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
             color: white;
             border: none;
-            padding: 4px 8px;
-            border-radius: 5px;
-            font-size: 10px;
+            padding: 5px 10px;
+            border-radius: 6px;
+            font-size: 11px;
             cursor: pointer;
             float: right;
             font-weight: 700;
         }
-        
+
         .btn-close-modal {
             background: #f1f5f9;
             color: var(--dark);
             border: none;
-            padding: 10px 16px;
-            border-radius: 8px;
-            margin-top: 8px;
+            padding: 11px 16px;
+            border-radius: 10px;
+            margin-top: 10px;
             cursor: pointer;
             width: 100%;
             font-weight: 700;
             font-size: 13px;
+            transition: background 0.2s;
         }
-        
+
+        .btn-close-modal:hover {
+            background: #e2e8f0;
+        }
+
         .payment-notice {
-            background-color: #fffbeb;
-            border: 1px solid #fef3c7;
+            background: linear-gradient(145deg, #fffbeb 0%, #fef3c7 100%);
+            border: 1px solid #fde68a;
             color: #b45309;
-            padding: 8px 10px;
-            border-radius: 8px;
-            font-size: 11px;
-            margin-bottom: 10px;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            margin-bottom: 12px;
             text-align: left;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
+
         /* --- FLYING ITEM ANIMATION --- */
-        
         .flying-item {
             position: fixed;
             z-index: 9999;
@@ -485,40 +563,45 @@
             transition: all 0.7s cubic-bezier(0.18, 0.89, 0.32, 1.28);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
         }
-        
+
         @keyframes cartBounce {
-            0% {
-                transform: scale(1);
-            }
-            50% {
-                transform: scale(1.02);
-            }
-            100% {
-                transform: scale(1);
-            }
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
         }
-        
+
         .cart-bounce {
-            animation: cartBounce 0.3s ease-in-out;
+            animation: cartBounce 0.35s ease-in-out;
         }
+
         /* Responsive Styles */
-        
         @media (max-width: 600px) {
             .top-navbar {
-                padding: 8px 12px;
+                padding: 10px 14px;
             }
             .brand-logo {
-                height: 55px;
+                height: 52px;
+            }
+            .home-title {
+                font-size: 24px;
             }
             .container {
-                margin: 10px;
-                padding: 12px;
+                margin: -12px 10px 20px;
+                padding: 16px 12px;
+                border-radius: 16px;
+            }
+            .category-wrapper {
+                border-radius: 16px;
+                padding: 8px;
             }
             .category-nav {
                 justify-content: flex-start;
             }
             .payment-options {
                 grid-template-columns: 1fr;
+            }
+            .form-pesanan {
+                padding: 20px 16px;
             }
         }
     </style>
@@ -533,7 +616,7 @@
         </div>
 
         <button class="cart-badge-btn" onclick="document.querySelector('.form-pesanan').scrollIntoView({behavior: 'smooth'})">
-            CART 🛒 <span id="nav-cart-count" style="background:var(--primary); color:white; border-radius:50%; padding: 2px 7px; font-size:11px;">0</span>
+            CART 🛒 <span id="nav-cart-count" style="background:rgba(255,255,255,0.25); color:white; border-radius:50%; padding: 2px 8px; font-size:11px;">0</span>
         </button>
     </header>
 
@@ -545,7 +628,7 @@
         <p class="home-subtitle">Seamless Food & Essentials Delivery, Right to Your Deck</p>
     </section>
 
-    <!-- MAIN CONTENT CONTAINER (MENU UTAMA WITH SHIP BACKGROUND) -->
+    <!-- MAIN CONTENT CONTAINER -->
     <div class="container">
 
         <!-- CATEGORY TABS -->
@@ -573,7 +656,7 @@
                 </ul>
                 <div class="fee-info">
                     <span>Handling Fee:</span>
-                    <span id="handling-fee-text" style="font-weight:700;">$0.00</span>
+                    <span id="handling-fee-text" style="font-weight:700;">Rp 0 / $0.00</span>
                 </div>
                 <p style="margin: 8px 0 0 0; border-top: 1px dashed #cbd5e1; padding-top: 8px; font-size: 15px;">
                     <strong>Total: <span id="total-harga" style="color: var(--primary); font-size: 17px;">Rp 0 / $0.00</span></strong>
@@ -629,294 +712,295 @@
             </div>
 
             <script>
+                const HANDLING_FEE_IDR = 36000;
                 const HANDLING_FEE_USD = 2.00;
 
                 const databaseMenu = [{
                     nama: "Double Beef Burger",
                     hargaIDR: 45000,
-                    hargaUSD: 3.00,
+                    hargaUSD: 2.50,
                     kategori: "fastfood",
                     gambar: "beefb.jpg"
                 }, {
                     nama: "Crispy Chicken & Fries",
                     hargaIDR: 40000,
-                    hargaUSD: 2.70,
+                    hargaUSD: 2.20,
                     kategori: "fastfood",
                     gambar: "cris.jpg"
                 }, {
                     nama: "Pepperoni Pizza",
                     hargaIDR: 150000,
-                    hargaUSD: 10.00,
+                    hargaUSD: 8.30,
                     kategori: "fastfood",
                     gambar: "pepe.jpg"
                 }, {
                     nama: "1 Pcs Chicken + 1 Rice KFC",
                     hargaIDR: 29000,
-                    hargaUSD: 2.00,
+                    hargaUSD: 1.60,
                     kategori: "fastfood",
                     gambar: "ayam.jpeg"
                 }, {
                     nama: "KFC Super Besar 1 (1 Pc Chicken + 1 Rice + 1 Coca-Cola Medium)",
                     hargaIDR: 45000,
-                    hargaUSD: 3.00,
+                    hargaUSD: 2.50,
                     kategori: "fastfood",
                     gambar: "spe1.jpeg"
                 }, {
                     nama: "KFC Super Besar 2 (2 Pc Chicken + 1 Rice + 1 Coca-Cola Medium)",
                     hargaIDR: 55000,
-                    hargaUSD: 3.70,
+                    hargaUSD: 3.05,
                     kategori: "fastfood",
                     gambar: "spe2.jpeg"
                 }, {
                     nama: "Soto Betawi",
                     hargaIDR: 25000,
-                    hargaUSD: 1.70,
+                    hargaUSD: 1.40,
                     kategori: "fastfood",
                     gambar: "sobet.jpg"
                 }, {
                     nama: "Sate Madura",
                     hargaIDR: 30000,
-                    hargaUSD: 2.00,
+                    hargaUSD: 1.70,
                     kategori: "fastfood",
                     gambar: "sate.jpg"
                 }, {
                     nama: "Coca Cola 390 Ml",
                     hargaIDR: 8000,
-                    hargaUSD: 0.55,
+                    hargaUSD: 0.44,
                     kategori: "softdrink",
                     gambar: "cola.jpg"
                 }, {
                     nama: "Sprite 390 Ml",
                     hargaIDR: 8000,
-                    hargaUSD: 0.55,
+                    hargaUSD: 0.44,
                     kategori: "softdrink",
                     gambar: "sprite.jpg"
                 }, {
                     nama: "Fanta 390 Ml",
                     hargaIDR: 8000,
-                    hargaUSD: 0.55,
+                    hargaUSD: 0.44,
                     kategori: "softdrink",
                     gambar: "fanta.jpg"
                 }, {
                     nama: "Bintang Zero Soft 330 Ml",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "softdrink",
                     gambar: "bntg.jpg"
                 }, {
                     nama: "Nipis Madu 330 Ml",
                     hargaIDR: 8000,
-                    hargaUSD: 0.55,
+                    hargaUSD: 0.44,
                     kategori: "softdrink",
                     gambar: "nipis.jpg"
                 }, {
                     nama: "You C1000 Apple 140ml",
                     hargaIDR: 12000,
-                    hargaUSD: 0.80,
+                    hargaUSD: 0.66,
                     kategori: "softdrink",
                     gambar: "c1000apel.jpg"
                 }, {
                     nama: "You C1000 Orange 140ml",
                     hargaIDR: 12000,
-                    hargaUSD: 0.80,
+                    hargaUSD: 0.66,
                     kategori: "softdrink",
                     gambar: "c1000jeruk.jpg"
                 }, {
                     nama: "Lays",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "lays.jpg"
                 }, {
                     nama: "Chitato",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "ctt.jpg"
                 }, {
                     nama: "Piattos",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "piattos.jpg"
                 }, {
                     nama: "Japota",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "jpt.jpg"
                 }, {
                     nama: "Sponge Taro",
                     hargaIDR: 12000,
-                    hargaUSD: 0.80,
+                    hargaUSD: 0.66,
                     kategori: "snacks",
                     gambar: "sptr.jpg"
                 }, {
-                    nama: "Sponge Cokelat",
+                    nama: "Sponge Chocolate",
                     hargaIDR: 12000,
-                    hargaUSD: 0.80,
+                    hargaUSD: 0.66,
                     kategori: "snacks",
                     gambar: "spck.jpg"
                 }, {
                     nama: "Qtela",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "qtela.jpg"
                 }, {
                     nama: "Pringles",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "pring.jpg"
                 }, {
-                    nama: "Pillows Coklat",
+                    nama: "Pillows Chocolate",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "pilck.jpg"
                 }, {
                     nama: "Pillows Ubi",
                     hargaIDR: 15000,
-                    hargaUSD: 1.00,
+                    hargaUSD: 0.83,
                     kategori: "snacks",
                     gambar: "pilubi.jpg"
                 }, {
-                    nama: "Apel 1 Pcs",
+                    nama: "Apple 1 Pcs",
                     hargaIDR: 35000,
-                    hargaUSD: 2.30,
+                    hargaUSD: 1.94,
                     kategori: "fruit",
                     gambar: "apel.jpg"
                 }, {
-                    nama: "Anggur 1 Pcs",
+                    nama: "Grape 1 Pcs",
                     hargaIDR: 50000,
-                    hargaUSD: 3.30,
+                    hargaUSD: 2.77,
                     kategori: "fruit",
                     gambar: "anggur.jpg"
                 }, {
-                    nama: "Jeruk 1 Pcs",
+                    nama: "Orange 1 Pcs",
                     hargaIDR: 30000,
-                    hargaUSD: 2.00,
+                    hargaUSD: 1.66,
                     kategori: "fruit",
                     gambar: "jeruk.jpg"
                 }, {
-                    nama: "Alpukat 1 Pcs",
+                    nama: "Avocado 1 Pcs",
                     hargaIDR: 35000,
-                    hargaUSD: 2.30,
+                    hargaUSD: 1.94,
                     kategori: "fruit",
                     gambar: "alpukat.jpg"
                 }, {
-                    nama: "Semangka 1 Pcs",
+                    nama: "Watermelon 1 Pcs",
                     hargaIDR: 30000,
-                    hargaUSD: 2.00,
+                    hargaUSD: 1.66,
                     kategori: "fruit",
                     gambar: "semangka.jpg"
                 }, {
                     nama: "Melon 1 pcs",
                     hargaIDR: 45000,
-                    hargaUSD: 3.00,
+                    hargaUSD: 2.50,
                     kategori: "fruit",
                     gambar: "melon.jpg"
                 }, {
-                    nama: "Pisang 1 Pcs",
+                    nama: "Banana 1 Pcs",
                     hargaIDR: 25000,
-                    hargaUSD: 1.70,
+                    hargaUSD: 1.40,
                     kategori: "fruit",
                     gambar: "pisang.jpg"
                 }, {
-                    nama: "Nanas 1 Pcs",
+                    nama: "Pineapple 1 Pcs",
                     hargaIDR: 40000,
-                    hargaUSD: 2.70,
+                    hargaUSD: 2.22,
                     kategori: "fruit",
                     gambar: "nanas.jpg"
                 }, {
                     nama: "Marlboro Red",
                     hargaIDR: 50000,
-                    hargaUSD: 3.30,
+                    hargaUSD: 2.77,
                     kategori: "cigarette",
                     gambar: "mbred.jpg"
                 }, {
                     nama: "Sampoerna Mild 16",
                     hargaIDR: 40000,
-                    hargaUSD: 2.70,
+                    hargaUSD: 2.22,
                     kategori: "cigarette",
                     gambar: "sm.jpg"
                 }, {
                     nama: "Gudang Garam Filter",
                     hargaIDR: 30000,
-                    hargaUSD: 2.00,
+                    hargaUSD: 1.66,
                     kategori: "cigarette",
                     gambar: "garpit.webp"
                 }, {
                     nama: "Magnum Filter",
                     hargaIDR: 27000,
-                    hargaUSD: 1.80,
+                    hargaUSD: 1.50,
                     kategori: "cigarette",
                     gambar: "magnum.jpg"
                 }, {
                     nama: "Dji Samsoe 12",
                     hargaIDR: 25000,
-                    hargaUSD: 1.70,
+                    hargaUSD: 1.40,
                     kategori: "cigarette",
                     gambar: "djss.jpg"
                 }, {
                     nama: "Marlboro Filter Black 12",
                     hargaIDR: 28000,
-                    hargaUSD: 1.90,
+                    hargaUSD: 1.55,
                     kategori: "cigarette",
                     gambar: "marlong12.webp"
                 }, {
                     nama: "Marlboro Filter Black 16",
                     hargaIDR: 37000,
-                    hargaUSD: 2.50,
+                    hargaUSD: 2.06,
                     kategori: "cigarette",
                     gambar: "marlong16.jpg"
                 }, {
                     nama: "Sampoerna Avolution 20",
                     hargaIDR: 45000,
-                    hargaUSD: 3.00,
+                    hargaUSD: 2.50,
                     kategori: "cigarette",
                     gambar: "sav.jpg"
                 }, {
                     nama: "LA Mild",
                     hargaIDR: 35000,
-                    hargaUSD: 2.30,
+                    hargaUSD: 1.94,
                     kategori: "cigarette",
                     gambar: "la.webp"
                 }, {
                     nama: "LA Ice",
                     hargaIDR: 38000,
-                    hargaUSD: 2.50,
+                    hargaUSD: 1.17,
                     kategori: "cigarette",
                     gambar: "la.jpg"
                 }, {
                     nama: "Waypoint T-Shirt",
                     hargaIDR: 120000,
-                    hargaUSD: 8.00,
+                    hargaUSD: 6.65,
                     kategori: "souvenir",
                     gambar: "tshirt.png"
                 }, {
                     nama: "Waypoint Keychain",
                     hargaIDR: 25000,
-                    hargaUSD: 1.70,
+                    hargaUSD: 1.40,
                     kategori: "souvenir",
                     gambar: "keyc.jpg"
                 }, {
                     nama: "Waypoint Cap",
                     hargaIDR: 85000,
-                    hargaUSD: 5.70,
+                    hargaUSD: 4.70,
                     kategori: "souvenir",
                     gambar: "cap.png"
                 }, {
                     nama: "Waypoint Ceramic Mug",
                     hargaIDR: 45000,
-                    hargaUSD: 3.00,
+                    hargaUSD: 2.50,
                     kategori: "souvenir",
                     gambar: "mug.png"
                 }, {
                     nama: "Tumbler Stainless Steel",
                     hargaIDR: 135000,
-                    hargaUSD: 9.00,
+                    hargaUSD: 7.50,
                     kategori: "souvenir",
                     gambar: "tumb.png"
                 }];
@@ -1045,7 +1129,7 @@
 
                     if (keranjang.length === 0) {
                         daftarItem.innerHTML = `<li style="list-style: none; color: #64748b; margin-left: 0;">No items selected yet</li>`;
-                        handlingFeeText.textContent = '$0.00';
+                        handlingFeeText.textContent = `Rp 0 / $0.00`;
                         totalHarga.textContent = `Rp 0 / $0.00`;
                     } else {
                         daftarItem.innerHTML = '';
@@ -1078,26 +1162,27 @@
                             const namaAmanHapus = itemGroup.namaItem.replace(/'/g, "\\'").replace(/"/g, '&quot;');
 
                             li.innerHTML = `
-                                <span>${itemGroup.namaItem}${qtyText} - Rp ${itemGroup.totalHargaIDR.toLocaleString('id-ID')} ($${itemGroup.totalHargaUSD.toFixed(2)})</span>
-                                <button onclick="hapusSatuItem('${namaAmanHapus}')" title="Reduce/Remove item" style="
-                                    background: transparent;
-                                    color: #ef4444;
-                                    border: none;
-                                    padding: 2px 8px;
-                                    border-radius: 50%;
-                                    cursor: pointer;
-                                    font-size: 16px;
-                                    font-weight: bold;
-                                    margin-left: 10px;
-                                    transition: all 0.2s;
-                                " onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='transparent'">✕</button>
-                            `;
+                        <span>${itemGroup.namaItem}${qtyText} - Rp ${itemGroup.totalHargaIDR.toLocaleString('id-ID')} ($${itemGroup.totalHargaUSD.toFixed(2)})</span>
+                        <button onclick="hapusSatuItem('${namaAmanHapus}')" title="Reduce/Remove item" style="
+                            background: transparent;
+                            color: #ef4444;
+                            border: none;
+                            padding: 2px 8px;
+                            border-radius: 50%;
+                            cursor: pointer;
+                            font-size: 16px;
+                            font-weight: bold;
+                            margin-left: 10px;
+                            transition: all 0.2s;
+                        " onmouseover="this.style.background='#fee2e2'" onmouseout="this.style.background='transparent'">✕</button>
+                    `;
                             daftarItem.appendChild(li);
                         });
 
-                        handlingFeeText.textContent = `$${HANDLING_FEE_USD.toFixed(2)}`;
+                        handlingFeeText.textContent = `Rp ${HANDLING_FEE_IDR.toLocaleString('id-ID')} / $${HANDLING_FEE_USD.toFixed(2)}`;
+                        const grandTotalIDR = totalIDR + HANDLING_FEE_IDR;
                         const grandTotalUSD = totalUSD + HANDLING_FEE_USD;
-                        totalHarga.textContent = `Rp ${totalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)}`;
+                        totalHarga.textContent = `Rp ${grandTotalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)}`;
                     }
                 }
 
@@ -1110,7 +1195,7 @@
                         alert('Please fill in Crew Name, Vessel Name, and select at least one item!');
                         return;
                     }
-
+                    const grandTotalIDR = totalIDR + HANDLING_FEE_IDR;
                     const grandTotalUSD = totalUSD + HANDLING_FEE_USD;
 
                     if (metode === 'COD') {
@@ -1171,8 +1256,9 @@
                         noSheet++;
                     }
 
+                    const grandTotalIDR = totalIDR + HANDLING_FEE_IDR;
                     const grandTotalUSD = totalUSD + HANDLING_FEE_USD;
-                    const totalTeks = `Rp ${totalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)} (inc. $2 handling fee)`;
+                    const totalTeks = `Rp ${grandTotalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)} (inc. handling fee)`;
 
                     const payload = {
                         tanggal: new Date().toLocaleString('en-US'),
@@ -1208,8 +1294,8 @@
                         `*Crew Name:* ${nama}%0A` +
                         `*Vessel Name:* ${namaKapal}%0A%0A` +
                         `*Order List:*%0A${teksMenuWA}%0A` +
-                        `*Handling Fee:* $2.00%0A` +
-                        `*Total Amount:* Rp ${totalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)}%0A` +
+                        `*Handling Fee:* Rp 36,000 / $2.00%0A` +
+                        `*Total Amount:* Rp ${grandTotalIDR.toLocaleString('id-ID')} / $${grandTotalUSD.toFixed(2)}%0A` +
                         `*Payment Method:* ${opsiPembayaran}%0A%0A` +
                         `_Status: Awaiting Delivery & Payment Receipt via WA_`;
 
